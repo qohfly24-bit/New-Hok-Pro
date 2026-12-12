@@ -106,6 +106,57 @@ const macro=[
 ];
 $('macroContent').innerHTML=macro.map(x=>`<div class="lesson"><details><summary>${x[0]}</summary><div class="inside">${x[1]}</div></details></div>`).join('');
 const heroes=[];
+function renderHeroes(){let q=($('heroSearch')?.value||'').toLowerCase();$('heroList').innerHTML=heroes.filter(h=>(h.name+h.role).toLowerCase().includes(q)).map(h=>`<div class="card"><h3>${h.name}</h3><p>${h.role}</p></re fundamentos e decisões macro.</p></div></div><div class="card" id="quizBox"></div></section>
+
+<section class="section" id="diario"><div class="section-head"><div><h2>Meu diário de evolução</h2><p class="sub">Anotações salvas neste navegador e aparelho.</p></div></div>
+ <div class="grid two"><div class="card"><h3 id="noteFormTitle">Nova anotação</h3><input type="hidden" id="editId"><label>Título</label><input id="noteTitle" placeholder="Ex.: Errei a rotação aos 5 minutos"><label>Categoria</label><select id="noteCategory"><option>Geral</option><option>Top</option><option>Jungle</option><option>Mid</option><option>ADC</option><option>Suporte</option><option>Herói</option><option>Build</option><option>Macro</option><option>Treino em equipe</option></select><label>O que aconteceu / o que aprendi?</label><textarea id="noteBody" placeholder="Descreva a situação, sua decisão, o resultado e o que fará diferente."></textarea><div class="row"><button class="btn primary" onclick="saveNote()">Salvar anotação</button><button class="btn" onclick="resetNote()">Limpar</button></div><div class="notice">As anotações ficam no armazenamento local do navegador. Não são sincronizadas entre aparelhos nem recuperadas se os dados do navegador forem apagados.</div></div>
+ <div class="card"><div class="row"><h3>Suas anotações</h3><input id="noteSearch" placeholder="Pesquisar..." oninput="renderNotes()"></div><div id="notes"></div><div class="actions"><button class="btn small" onclick="exportNotes()">Exportar JSON</button><button class="btn small" onclick="exportText()">Exportar TXT</button><label class="btn small" style="display:inline-block">Importar JSON<input type="file" accept="application/json" hidden onchange="importNotes(event)"></label></div></div></div>
+ <div class="card" style="margin-top:14px"><h3>Gravador de áudio</h3><p class="muted">Grave uma reflexão curta após a partida. O recurso depende do suporte e da permissão do navegador.</p><div class="row"><button class="btn primary" id="recordBtn" onclick="toggleRecord()">● Iniciar gravação</button><span id="recordStatus" class="muted">Pronto</span></div><audio id="audioPlayback" controls class="hidden" style="width:100%;margin-top:12px"></audio><a id="audioDownload" class="hidden" download="minha-reflexao.webm">Baixar áudio gravado</a></div>
+</section>
+</main>
+<footer><div class="wrap">HOK PRO BR · Projeto independente de estudo. Não é afiliado nem endossado pela Level Infinite ou Tencent. Honor of Kings é uma marca de seus respectivos proprietários.<br>Conteúdo específico do jogo deve ser validado para a versão e o servidor brasileiro antes de orientar decisões competitivas.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let notes=read('hok_notes',[]),done=read('hok_done',[]),lastQuiz=read('hok_quiz',null);
+function show(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='diario')renderNotes();if(page==='herois')renderHeroes()}
+document.querySelectorAll('.menu button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+const courses=[
+['Fundamentos do mapa','Entenda as três rotas, áreas de selva, torres, bases e caminhos de rotação.','Leia o minimapa frequentemente. Compare onde os aliados e adversários aparecem. Não atravesse áreas sem informação se isso puder custar um objetivo.'],
+['Ouro, experiência e níveis','Recursos aceleram itens e níveis, criando janelas de poder.','Priorize tropas e recursos seguros. Evite abandonar uma onda sem motivo claro. Não trate um abate como automaticamente melhor que uma torre ou objetivo. Valores exatos de ouro e XP variam e precisam de verificação na versão BR.'],
+['Tropas e controle de wave','A onda de tropas influencia pressão, visão e tempo disponível para sair da rota.','Limpar rápido libera rotação; manter a onda próxima da sua torre pode reduzir exposição; acumular ondas cria pressão maior. Escolha conforme posição do caçador inimigo, objetivos e estado da rota.'],
+['Objetivos neutros','Objetivos no mapa podem conceder recursos e abrir espaço para avançar.','Prepare a área antes de iniciar: empurre ondas próximas, reúna aliados, confira inimigos visíveis e avalie se o time consegue contestar. Não comece objetivo sem observar as rotas.'],
+['Vantagem e desvantagem','Uma vantagem deve virar estruturas, controle de área e recursos; uma desvantagem exige reduzir riscos.','Com vantagem, pressione com visão e ondas sincronizadas. Atrás, evite lutas sem condição favorável, defenda recursos seguros e procure trocas do outro lado do mapa.'],
+['Leitura do minimapa','Informação reduz emboscadas e melhora rotações.','Crie o hábito de olhar o mapa entre ações. Se um adversário some, considere que pode estar indo para outra rota ou objetivo. Avise aliados com sinais claros.'],
+['Tomada de decisão','Toda ação tem custo de tempo, vida, recursos e posição.','Antes de lutar, pergunte: temos números? habilidades importantes? rota próxima empurrada? visão? objetivo depois? Se várias respostas forem não, recue ou procure outra troca.'],
+['Comunicação de equipe','Chamadas curtas e úteis ajudam o time a agir junto.','Informe localização, perigo, habilidade importante indisponível e objetivo desejado. Evite mensagens longas durante uma luta. Combine quem inicia e quem protege os carregadores.'],
+['Revisão de partida','Melhorar exige identificar padrões, não apenas olhar o resultado final.','Revise momentos decisivos: primeira morte, perda de objetivo, rotação atrasada e luta mal escolhida. Registre uma mudança prática para a próxima partida.']
+];
+function renderLessons(){ $('lessons').innerHTML=courses.map((c,i)=>`<details class="lesson" data-title="${c[0].toLowerCase()}"><summary><span class="checkline"><input type="checkbox" ${done.includes(i)?'checked':''} onclick="event.stopPropagation();toggleDone(${i},this.checked)"><span>${i+1}. ${c[0]}</span></span></summary><div class="inside"><p>${c[1]}</p><p><b>Como aplicar:</b> ${c[2]}</p><button class="btn small" onclick="markDone(${i})">${done.includes(i)?'Marcar como não concluída':'Marcar como concluída'}</button></div></details>`).join('');updateStats()}
+function toggleDone(i,v){done=v?[...new Set([...done,i])]:done.filter(x=>x!==i);write('hok_done',done);updateStats()}
+function markDone(i){toggleDone(i,!done.includes(i));renderLessons()}
+function filterLessons(){let q=$('lessonSearch').value.toLowerCase();document.querySelectorAll('#lessons details').forEach(x=>x.classList.toggle('hidden',!x.dataset.title.includes(q)))}
+const lanes=[
+['Top','Gerenciar a wave, respeitar janelas de poder, acompanhar rotações e criar pressão lateral sem perder a leitura do mapa.','Antes de avançar, confira a posição do caçador inimigo. Após empurrar a onda, avalie rotação, visão ou retorno seguro.'],
+['Jungle','Planejar rotas, equilibrar acampamentos e presença nas lanes, controlar objetivos e comunicar ameaças.','Não gaste tempo em tentativas de emboscada sem chance clara. Compare recursos disponíveis, prioridade das rotas e objetivo que se aproxima.'],
+['Mid','Controlar a onda central e usar a liberdade de rotação para apoiar as laterais e objetivos.','Empurre com segurança antes de sair. Avise sua ausência e escolha rota com chance real de impacto.'],
+['ADC / Farm Lane','Acumular recursos, posicionar-se com segurança e causar dano consistente nas lutas.','Fique atento a ameaças que alcançam a retaguarda. Preserve ferramentas defensivas e ataque o alvo seguro mais próximo.'],
+['Suporte','Dar informação, proteger aliados, iniciar ou interromper lutas conforme a composição.','Acompanhe a condição de vitória do time. Não abandone o carregador sem motivo e não entre sem aliados próximos.']
+];
+$('laneCards').innerHTML=lanes.map(x=>`<article class="card"><span class="pill">ROTA</span><h3>${x[0]}</h3><p>${x[1]}</p><div class="notice"><b>Foco prático:</b> ${x[2]}</div></article>`).join('');
+const macro=[
+['Wave antes do objetivo','Uma rota empurrada pode obrigar o adversário a responder e abrir espaço no outro lado. Sincronize a pressão com a movimentação do time.'],
+['Rotação com propósito','Saia da rota quando houver uma finalidade: ajudar em luta numérica, proteger objetivo, colocar visão ou punir adversário fora de posição.'],
+['Visão e informação','Controle entradas e caminhos importantes com aliados. Se não há informação, trate a área como perigosa e não avance sozinho.'],
+['Troca de objetivos','Se o inimigo agrupa de um lado e contestar é inviável, avalie conquistar algo do outro lado em vez de perder tempo numa disputa ruim.'],
+['Iniciar ou recuar','Inicie quando houver vantagem de números, posição ou recursos. Recue quando o time estiver separado, sem habilidades importantes ou com rotas desfavoráveis.'],
+['Pressão lateral','Um jogador pode criar pressão numa rota lateral enquanto o restante ocupa espaço em outra área. A equipe precisa saber quando agrupar e quando evitar a luta.'],
+['Jogar atrás','Reduza mortes evitáveis, defenda estruturas com segurança, recolha recursos possíveis e espere erros adversários. Não transforme desvantagem em lutas repetidas sem chance.'],
+['Composição e condição de vitória','Identifique quem precisa de recursos, como o time começa lutas, quem protege a retaguarda e quais objetivos precisam ser controlados para vencer.']
+];
+$('macroContent').innerHTML=macro.map(x=>`<div class="lesson"><details><summary>${x[0]}</summary><div class="inside">${x[1]}</div></details></div>`).join('');
+const heroes=[];
 function renderHeroes(){let q=($('heroSearch')?.value||'').toLowerCase();$('heroList').innerHTML=heroes.filter(h=>(h.name+h.role).toLowerCase().includes(q)).map(h=>`<div class="card"><h3>${h.name}</h3><p>${h.role}</p></div>`).join('')||'<div class="empty">Nenhuma ficha verificada cadastrada ainda. O catálogo está preparado para receber dados confirmados do servidor brasileiro.</div>'}
 const glossary=[
 ['Freeze','Manter a onda de tropas em uma posição controlada, evitando limpá-la rapidamente.'],
@@ -152,6 +203,8 @@ function saveBuild(){let h=$('buildHero').value.trim();if(!h){alert('Informe o h
 let recorder=null,chunks=[];
 async function toggleRecord(){let btn=$('recordBtn');if(recorder&&recorder.state==='recording'){recorder.stop();btn.textContent='● Iniciar gravação';return}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);$('audioPlayback').src=url;$('audioPlayback').classList.remove('hidden');$('audioDownload').href=url;$('audioDownload').classList.remove('hidden');$('recordStatus').textContent='Gravação pronta para ouvir ou baixar.';stream.getTracks().forEach(t=>t.stop())};recorder.start();btn.textContent='■ Parar gravação';$('recordStatus').textContent='Gravando…'}catch(e){$('recordStatus').textContent='Não foi possível acessar o microfone. Verifique a permissão e o suporte do navegador.'}}
 function updateStats(){let pct=Math.round(done.length/courses.length*100);$('doneCount').textContent=done.length;$('noteCount').textContent=notes.length;$('quizBest').textContent=lastQuiz||'—';$('homeProgress').style.width=pct+'%';$('progressLabel').textContent=pct+'% do conteúdo-base concluído'}
-renderLessons();renderGlossary();renderHeroes();drawQuiz();renderNotes();updateStats();
-</script>
+ renderLessons();renderGlossary();renderHeroes();drawQuiz();renderNotes();updateStats();
+ </script>
+ </script>
+</body></html>
 </body></html>
