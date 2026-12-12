@@ -1,121 +1,157 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101010">
-<title>HOK PRO BR | Academia</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="HOK PRO BR — academia gratuita de Honor of Kings. Aprenda, evolua e domine.">
+<title>HOK PRO BR — Aprenda. Evolua. Domine.</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.6}
-header{background:#171717;border-bottom:1px solid #343434;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;color:#e7bd61}
-.logo span{color:white}
-nav{display:flex;gap:17px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#e7bd61}
-.hero{padding:75px 7%;text-align:center;background:radial-gradient(ellipse at top,#44351b,#171717 65%,#101010)}
-.tag{color:#e7bd61;letter-spacing:3px;font-size:12px;font-weight:bold}
-h1{font-size:clamp(35px,7vw,65px);margin:15px 0}
-.hero p{color:#c4c4c4;max-width:620px;margin:auto}
-.btn{display:inline-block;margin-top:25px;padding:13px 23px;background:#d8ae51;color:#171717;text-decoration:none;font-weight:bold;border-radius:7px}
-section{padding:55px 7%}
-.section-title{font-size:27px;margin-bottom:8px}
-.subtitle{color:#999;margin-bottom:27px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:#1b1b1b;border:1px solid #353535;border-radius:12px;padding:23px}
-.card .symbol{font-size:27px;margin-bottom:12px}
-.card h3{color:#e7bd61;margin-bottom:8px}
-.card p{color:#aaa;font-size:14px}
-.banner{background:#1b1b1b;border:1px solid #493d25;border-radius:12px;padding:28px;margin-top:20px}
-.banner h3{color:#e7bd61;margin-bottom:8px}
-footer{border-top:1px solid #333;padding:28px 7%;text-align:center;color:#888;font-size:13px}
-@media(max-width:600px){
-header{justify-content:center}
-nav{justify-content:center;gap:12px}
-nav a{font-size:12px}
-section{padding:42px 6%}
-}
+:root{--bg:#0d0f12;--panel:#171a20;--panel2:#20242c;--gold:#e5b94f;--gold2:#ffdc82;--text:#f4f4f5;--muted:#a6a9b1;--line:#30343d;--green:#76d6a1;--red:#ff8585}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#302719 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:#101114ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--gold)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px}
+.menu{display:flex;gap:7px;overflow:auto;padding:10px 0 12px;scrollbar-width:none}.menu button,.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:10px}.menu button.active,.tab.active{background:#3b301d;color:var(--gold2);border-color:#8b6c2d}
+.hero{padding:48px 0 30px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:10px 0}.hero p{max-width:700px;color:var(--muted);font-size:17px}.gold{color:var(--gold2)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:var(--panel2);color:var(--text);font-weight:700}.btn.primary{background:linear-gradient(135deg,#f1ce72,#b8892e);color:#17130a;border:0}.btn.danger{color:var(--red)}.btn.small{padding:6px 10px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.card{background:linear-gradient(145deg,#1b1e25,#14161b);border:1px solid var(--line);border-radius:16px;padding:17px}.stat strong{display:block;color:var(--gold2);font-size:25px}.stat span{color:var(--muted);font-size:12px}
+main{padding-bottom:60px}.section{display:none;padding:24px 0}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.section h2{font-size:27px;margin:0}.sub{color:var(--muted);margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card h3{margin:0 0 7px}.card p{color:var(--muted);margin:6px 0}.pill{display:inline-block;border:1px solid #69552d;color:var(--gold2);background:#2c2518;padding:3px 8px;border-radius:30px;font-size:11px;margin:2px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;background:#101217;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.search{max-width:360px}
+.lesson{border:1px solid var(--line);border-radius:13px;margin:10px 0;background:var(--panel);overflow:hidden}.lesson summary{padding:14px;cursor:pointer;font-weight:750}.lesson .inside{padding:0 15px 15px;color:#d2d4d9}.lesson li{margin:6px 0}.muted{color:var(--muted)}.notice{border-left:3px solid var(--gold);padding:12px 14px;background:#282316;border-radius:8px;color:#e8d9b5;margin:14px 0}
+.progress{height:8px;background:#30343d;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#b8892e,#ffdc82);width:0}
+.item{border-bottom:1px solid var(--line);padding:12px 0}.item:last-child{border:0}.item h4{margin:0}.item p{margin:3px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.hidden{display:none!important}.checkline{display:flex;gap:9px;align-items:flex-start}.checkline input{width:auto;margin-top:5px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:32px}.grid.two{grid-template-columns:1fr}}
+@media(max-width:470px){.grid{grid-template-columns:1fr}.top{height:60px}.brand{font-size:17px}.tag{font-size:9px}.wrap{padding:0 13px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">HOK <span>PRO BR</span></div>
-<nav>
-<a href="#inicio">Início</a>
-<a href="#academia">Academia</a>
-<a href="#herois">Heróis</a>
-<a href="#estrategia">Estratégias</a>
-<a href="#equipe">Equipe</a>
-</nav>
-</header>
-
-<main>
-<section class="hero" id="inicio">
-<div class="tag">ACADEMIA COMPETITIVA BRASILEIRA</div>
-<h1>APRENDA. EVOLUA.<br>DOMINE.</h1>
-<p>Seu espaço para aprender Honor of Kings, desenvolver habilidades e evoluir do básico ao nível competitivo.</p>
-<a class="btn" href="#academia">ENTRAR NA ACADEMIA</a>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">HOK <span>PRO BR</span></div><div class="tag">APRENDA. EVOLUA. DOMINE.</div></div><button class="btn small" onclick="show('diario')">＋ Meu diário</button></div>
+ <nav class="menu" id="menu">
+  <button class="active" data-page="inicio">Início</button><button data-page="academia">Academia</button><button data-page="rotas">Rotas</button><button data-page="macro">Macro e mapa</button><button data-page="herois">Heróis</button><button data-page="itens">Itens e builds</button><button data-page="glossario">Glossário</button><button data-page="quiz">Treino</button><button data-page="diario">Diário</button>
+ </nav>
+</div></header>
+<main class="wrap">
+<section class="section active" id="inicio">
+ <div class="hero"><div class="eyebrow">ACADEMIA COMPETITIVA GRATUITA</div><h1>Jogue com <span class="gold">intenção.</span><br>Vença com conhecimento.</h1><p>Um espaço de estudo para evoluir no Honor of Kings: fundamentos, rotas, macro, tomada de decisão, treino e organização das suas próprias análises.</p><div class="actions"><button class="btn primary" onclick="show('academia')">Começar a estudar</button><button class="btn" onclick="show('diario')">Abrir meu diário</button></div></div>
+ <div class="stats"><div class="stat"><strong id="doneCount">0</strong><span>LIÇÕES concluídas</span></div><div class="stat"><strong id="noteCount">0</strong><span>ANOTAÇÕES salvas</span></div><div class="stat"><strong id="quizBest">—</strong><span>ÚLTIMO TREINO</span></div><div class="stat"><strong>BR</strong><span>FOCO DO PROJETO</span></div></div>
+ <div class="grid two"><div class="card"><h3>Seu caminho de evolução</h3><p>Estude um fundamento, aplique em partidas e registre o que aconteceu. Evolução consistente vem de revisão e prática consciente.</p><div class="progress"><i id="homeProgress"></i></div><small class="muted" id="progressLabel">0% do conteúdo-base concluído</small></div><div class="card"><h3>Regra de precisão</h3><p>Dados específicos de heróis, itens, counters, builds e valores de experiência precisam ser conferidos no servidor brasileiro e na atualização vigente.</p><span class="pill">Sem estatísticas inventadas</span><span class="pill">Conteúdo revisável</span></div></div>
 </section>
 
-<section id="academia">
-<h2 class="section-title">Academia</h2>
-<p class="subtitle">Uma jornada de aprendizado do iniciante ao competitivo.</p>
-<div class="grid">
-<article class="card"><div class="symbol">📘</div><h3>Fundamentos</h3><p>Entenda o mapa, objetivos, experiência, ouro e funcionamento da partida.</p></article>
-<article class="card"><div class="symbol">⚔️</div><h3>Domínio das rotas</h3><p>Aprenda a jogar Top, Jungle, Mid, ADC e Suporte.</p></article>
-<article class="card"><div class="symbol">🧠</div><h3>Visão de jogo</h3><p>Aprenda a interpretar o mapa e tomar decisões melhores.</p></article>
-<article class="card"><div class="symbol">🏆</div><h3>Nível competitivo</h3><p>Estude estratégias, composições, comunicação e trabalho em equipe.</p></article>
-</div>
-</section>
+<section class="section" id="academia"><div class="section-head"><div><h2>Academia</h2><p class="sub">Curso-base: do entendimento do jogo à tomada de decisão.</p></div><input class="search" id="lessonSearch" placeholder="Buscar lição..." oninput="filterLessons()"></div><div id="lessons"></div></section>
 
-<section id="herois">
-<h2 class="section-title">Enciclopédia de heróis</h2>
-<p class="subtitle">Conhecimento completo para dominar cada personagem.</p>
-<div class="grid">
-<article class="card"><div class="symbol">🛡️</div><h3>Habilidades e passivas</h3><p>Entenda cada habilidade, suas funções e prioridades.</p></article>
-<article class="card"><div class="symbol">⚡</div><h3>Combos</h3><p>Sequências, execução, situações de uso e erros comuns.</p></article>
-<article class="card"><div class="symbol">🎯</div><h3>Counters e matchups</h3><p>Vantagens, desvantagens, parceiros e estratégias por confronto.</p></article>
-<article class="card"><div class="symbol">💎</div><h3>Equipamentos</h3><p>Builds, alternativas e escolhas conforme a partida.</p></article>
-</div>
-</section>
+<section class="section" id="rotas"><div class="section-head"><div><h2>Domínio das cinco rotas</h2><p class="sub">Responsabilidades e prioridades por função.</p></div></div><div class="grid" id="laneCards"></div></section>
 
-<section id="estrategia">
-<h2 class="section-title">Estratégia e macro game</h2>
-<p class="subtitle">Aprenda a pensar além das habilidades.</p>
-<div class="grid">
-<article class="card"><h3>Controle de rota</h3><p>Wave management, pressão, congelamento e rotação.</p></article>
-<article class="card"><h3>Controle do mapa</h3><p>Visão, objetivos, invasões e movimentação.</p></article>
-<article class="card"><h3>Tomada de decisão</h3><p>Quando lutar, recuar, defender ou trocar objetivos.</p></article>
-<article class="card"><h3>Draft e composição</h3><p>Sinergias, escolhas, condições de vitória e estratégias.</p></article>
-</div>
-</section>
+<section class="section" id="macro"><div class="section-head"><div><h2>Macro, mapa e decisões</h2><p class="sub">Como transformar informação em vantagem coletiva.</p></div></div><div id="macroContent"></div></section>
 
-<section id="equipe">
-<h2 class="section-title">Treinamento de equipe</h2>
-<p class="subtitle">Transforme cinco jogadores em um time organizado.</p>
-<div class="banner">
-<h3>O diferencial está nas decisões.</h3>
-<p>Treine comunicação, rotações, objetivos, leitura de jogo, análise de partidas e estratégias coletivas.</p>
-</div>
-</section>
+<section class="section" id="herois"><div class="section-head"><div><h2>Enciclopédia de heróis</h2><p class="sub">Catálogo preparado para fichas verificadas do servidor BR.</p></div><input class="search" id="heroSearch" placeholder="Buscar herói ou função..." oninput="renderHeroes()"></div><div class="notice">As fichas específicas de habilidades, combos, counters, parceiros e prioridades de evolução serão publicadas somente após conferência da versão brasileira. Esta versão não inventa relações de matchup.</div><div id="heroList" class="grid"></div></section>
 
-<section>
-<h2 class="section-title">Meu espaço de estudos</h2>
-<p class="subtitle">Uma área planejada para suas anotações, progresso e revisões.</p>
-<div class="banner">
-<h3>Seu caderno competitivo</h3>
-<p>Estamos preparando ferramentas para registrar aprendizados, organizar notas e acompanhar sua evolução.</p>
-</div>
+<section class="section" id="itens"><div class="section-head"><div><h2>Itens e builds</h2><p class="sub">Organização de equipamentos e planejamento de build.</p></div></div><div class="notice">Os nomes oficiais, ícones, preços, atributos e efeitos dos itens precisam ser conferidos no cliente BR. Não vou preencher com traduções literais ou imagens aleatórias.</div><div class="card"><h3>Montador de build — rascunho pessoal</h3><p>Use para registrar uma ideia de build enquanto os dados oficiais são cadastrados.</p><label>Herói</label><input id="buildHero" placeholder="Nome do herói"><label>Objetivo da build</label><select id="buildGoal"><option>Dano</option><option>Defesa</option><option>Equilíbrio</option><option>Utilidade</option></select><label>Itens (um por linha)</label><textarea id="buildItems" placeholder="Registre os nomes exatamente como aparecem no jogo"></textarea><label>Quando usar / observações</label><textarea id="buildNotes" placeholder="Contra qual composição? Qual é a condição de vitória?"></textarea><button class="btn primary" onclick="saveBuild()">Salvar build no diário</button></div><div id="buildSaved"></div></section>
+
+<section class="section" id="glossario"><div class="section-head"><div><h2>Glossário competitivo</h2><p class="sub">Termos comuns usados em análise e comunicação.</p></div><input class="search" id="glossSearch" placeholder="Buscar termo..." oninput="renderGlossary()"></div><div class="card" id="glossList"></div></section>
+
+<section class="section" id="quiz"><div class="section-head"><div><h2>Treino de conhecimento</h2><p class="sub">Questões sobre fundamentos e decisões macro.</p></div></div><div class="card" id="quizBox"></div></section>
+
+<section class="section" id="diario"><div class="section-head"><div><h2>Meu diário de evolução</h2><p class="sub">Anotações salvas neste navegador e aparelho.</p></div></div>
+ <div class="grid two"><div class="card"><h3 id="noteFormTitle">Nova anotação</h3><input type="hidden" id="editId"><label>Título</label><input id="noteTitle" placeholder="Ex.: Errei a rotação aos 5 minutos"><label>Categoria</label><select id="noteCategory"><option>Geral</option><option>Top</option><option>Jungle</option><option>Mid</option><option>ADC</option><option>Suporte</option><option>Herói</option><option>Build</option><option>Macro</option><option>Treino em equipe</option></select><label>O que aconteceu / o que aprendi?</label><textarea id="noteBody" placeholder="Descreva a situação, sua decisão, o resultado e o que fará diferente."></textarea><div class="row"><button class="btn primary" onclick="saveNote()">Salvar anotação</button><button class="btn" onclick="resetNote()">Limpar</button></div><div class="notice">As anotações ficam no armazenamento local do navegador. Não são sincronizadas entre aparelhos nem recuperadas se os dados do navegador forem apagados.</div></div>
+ <div class="card"><div class="row"><h3>Suas anotações</h3><input id="noteSearch" placeholder="Pesquisar..." oninput="renderNotes()"></div><div id="notes"></div><div class="actions"><button class="btn small" onclick="exportNotes()">Exportar JSON</button><button class="btn small" onclick="exportText()">Exportar TXT</button><label class="btn small" style="display:inline-block">Importar JSON<input type="file" accept="application/json" hidden onchange="importNotes(event)"></label></div></div></div>
+ <div class="card" style="margin-top:14px"><h3>Gravador de áudio</h3><p class="muted">Grave uma reflexão curta após a partida. O recurso depende do suporte e da permissão do navegador.</p><div class="row"><button class="btn primary" id="recordBtn" onclick="toggleRecord()">● Iniciar gravação</button><span id="recordStatus" class="muted">Pronto</span></div><audio id="audioPlayback" controls class="hidden" style="width:100%;margin-top:12px"></audio><a id="audioDownload" class="hidden" download="minha-reflexao.webm">Baixar áudio gravado</a></div>
 </section>
 </main>
-
-<footer>
-<div class="logo">HOK PRO BR</div>
-<p>Aprenda. Evolua. Domine.</p>
-<p>Projeto independente dedicado à comunidade de Honor of Kings.</p>
-</footer>
-</body>
-</html>
+<footer><div class="wrap">HOK PRO BR · Projeto independente de estudo. Não é afiliado nem endossado pela Level Infinite ou Tencent. Honor of Kings é uma marca de seus respectivos proprietários.<br>Conteúdo específico do jogo deve ser validado para a versão e o servidor brasileiro antes de orientar decisões competitivas.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let notes=read('hok_notes',[]),done=read('hok_done',[]),lastQuiz=read('hok_quiz',null);
+function show(page){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===page));document.querySelectorAll('.menu button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='diario')renderNotes();if(page==='herois')renderHeroes()}
+document.querySelectorAll('.menu button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+const courses=[
+['Fundamentos do mapa','Entenda as três rotas, áreas de selva, torres, bases e caminhos de rotação.','Leia o minimapa frequentemente. Compare onde os aliados e adversários aparecem. Não atravesse áreas sem informação se isso puder custar um objetivo.'],
+['Ouro, experiência e níveis','Recursos aceleram itens e níveis, criando janelas de poder.','Priorize tropas e recursos seguros. Evite abandonar uma onda sem motivo claro. Não trate um abate como automaticamente melhor que uma torre ou objetivo. Valores exatos de ouro e XP variam e precisam de verificação na versão BR.'],
+['Tropas e controle de wave','A onda de tropas influencia pressão, visão e tempo disponível para sair da rota.','Limpar rápido libera rotação; manter a onda próxima da sua torre pode reduzir exposição; acumular ondas cria pressão maior. Escolha conforme posição do caçador inimigo, objetivos e estado da rota.'],
+['Objetivos neutros','Objetivos no mapa podem conceder recursos e abrir espaço para avançar.','Prepare a área antes de iniciar: empurre ondas próximas, reúna aliados, confira inimigos visíveis e avalie se o time consegue contestar. Não comece objetivo sem observar as rotas.'],
+['Vantagem e desvantagem','Uma vantagem deve virar estruturas, controle de área e recursos; uma desvantagem exige reduzir riscos.','Com vantagem, pressione com visão e ondas sincronizadas. Atrás, evite lutas sem condição favorável, defenda recursos seguros e procure trocas do outro lado do mapa.'],
+['Leitura do minimapa','Informação reduz emboscadas e melhora rotações.','Crie o hábito de olhar o mapa entre ações. Se um adversário some, considere que pode estar indo para outra rota ou objetivo. Avise aliados com sinais claros.'],
+['Tomada de decisão','Toda ação tem custo de tempo, vida, recursos e posição.','Antes de lutar, pergunte: temos números? habilidades importantes? rota próxima empurrada? visão? objetivo depois? Se várias respostas forem não, recue ou procure outra troca.'],
+['Comunicação de equipe','Chamadas curtas e úteis ajudam o time a agir junto.','Informe localização, perigo, habilidade importante indisponível e objetivo desejado. Evite mensagens longas durante uma luta. Combine quem inicia e quem protege os carregadores.'],
+['Revisão de partida','Melhorar exige identificar padrões, não apenas olhar o resultado final.','Revise momentos decisivos: primeira morte, perda de objetivo, rotação atrasada e luta mal escolhida. Registre uma mudança prática para a próxima partida.']
+];
+function renderLessons(){ $('lessons').innerHTML=courses.map((c,i)=>`<details class="lesson" data-title="${c[0].toLowerCase()}"><summary><span class="checkline"><input type="checkbox" ${done.includes(i)?'checked':''} onclick="event.stopPropagation();toggleDone(${i},this.checked)"><span>${i+1}. ${c[0]}</span></span></summary><div class="inside"><p>${c[1]}</p><p><b>Como aplicar:</b> ${c[2]}</p><button class="btn small" onclick="markDone(${i})">${done.includes(i)?'Marcar como não concluída':'Marcar como concluída'}</button></div></details>`).join('');updateStats()}
+function toggleDone(i,v){done=v?[...new Set([...done,i])]:done.filter(x=>x!==i);write('hok_done',done);updateStats()}
+function markDone(i){toggleDone(i,!done.includes(i));renderLessons()}
+function filterLessons(){let q=$('lessonSearch').value.toLowerCase();document.querySelectorAll('#lessons details').forEach(x=>x.classList.toggle('hidden',!x.dataset.title.includes(q)))}
+const lanes=[
+['Top','Gerenciar a wave, respeitar janelas de poder, acompanhar rotações e criar pressão lateral sem perder a leitura do mapa.','Antes de avançar, confira a posição do caçador inimigo. Após empurrar a onda, avalie rotação, visão ou retorno seguro.'],
+['Jungle','Planejar rotas, equilibrar acampamentos e presença nas lanes, controlar objetivos e comunicar ameaças.','Não gaste tempo em tentativas de emboscada sem chance clara. Compare recursos disponíveis, prioridade das rotas e objetivo que se aproxima.'],
+['Mid','Controlar a onda central e usar a liberdade de rotação para apoiar as laterais e objetivos.','Empurre com segurança antes de sair. Avise sua ausência e escolha rota com chance real de impacto.'],
+['ADC / Farm Lane','Acumular recursos, posicionar-se com segurança e causar dano consistente nas lutas.','Fique atento a ameaças que alcançam a retaguarda. Preserve ferramentas defensivas e ataque o alvo seguro mais próximo.'],
+['Suporte','Dar informação, proteger aliados, iniciar ou interromper lutas conforme a composição.','Acompanhe a condição de vitória do time. Não abandone o carregador sem motivo e não entre sem aliados próximos.']
+];
+$('laneCards').innerHTML=lanes.map(x=>`<article class="card"><span class="pill">ROTA</span><h3>${x[0]}</h3><p>${x[1]}</p><div class="notice"><b>Foco prático:</b> ${x[2]}</div></article>`).join('');
+const macro=[
+['Wave antes do objetivo','Uma rota empurrada pode obrigar o adversário a responder e abrir espaço no outro lado. Sincronize a pressão com a movimentação do time.'],
+['Rotação com propósito','Saia da rota quando houver uma finalidade: ajudar em luta numérica, proteger objetivo, colocar visão ou punir adversário fora de posição.'],
+['Visão e informação','Controle entradas e caminhos importantes com aliados. Se não há informação, trate a área como perigosa e não avance sozinho.'],
+['Troca de objetivos','Se o inimigo agrupa de um lado e contestar é inviável, avalie conquistar algo do outro lado em vez de perder tempo numa disputa ruim.'],
+['Iniciar ou recuar','Inicie quando houver vantagem de números, posição ou recursos. Recue quando o time estiver separado, sem habilidades importantes ou com rotas desfavoráveis.'],
+['Pressão lateral','Um jogador pode criar pressão numa rota lateral enquanto o restante ocupa espaço em outra área. A equipe precisa saber quando agrupar e quando evitar a luta.'],
+['Jogar atrás','Reduza mortes evitáveis, defenda estruturas com segurança, recolha recursos possíveis e espere erros adversários. Não transforme desvantagem em lutas repetidas sem chance.'],
+['Composição e condição de vitória','Identifique quem precisa de recursos, como o time começa lutas, quem protege a retaguarda e quais objetivos precisam ser controlados para vencer.']
+];
+$('macroContent').innerHTML=macro.map(x=>`<div class="lesson"><details><summary>${x[0]}</summary><div class="inside">${x[1]}</div></details></div>`).join('');
+const heroes=[];
+function renderHeroes(){let q=($('heroSearch')?.value||'').toLowerCase();$('heroList').innerHTML=heroes.filter(h=>(h.name+h.role).toLowerCase().includes(q)).map(h=>`<div class="card"><h3>${h.name}</h3><p>${h.role}</p></div>`).join('')||'<div class="empty">Nenhuma ficha verificada cadastrada ainda. O catálogo está preparado para receber dados confirmados do servidor brasileiro.</div>'}
+const glossary=[
+['Freeze','Manter a onda de tropas em uma posição controlada, evitando limpá-la rapidamente.'],
+['Slow push','Acumular uma onda maior ao eliminar tropas adversárias mais lentamente.'],
+['Fast push','Eliminar a onda rapidamente para liberar tempo de rotação ou pressionar a estrutura.'],
+['Crash','Fazer a onda aliada chegar à torre adversária.'],
+['Dive','Tentar eliminar um adversário sob a proteção da torre; exige cálculo de risco e coordenação.'],
+['Peel','Proteger um aliado, afastando ameaças que tentam alcançá-lo.'],
+['Engage','Começar uma luta de equipe.'],
+['Disengage','Interromper ou sair de uma luta desfavorável.'],
+['Zoning','Controlar espaço e limitar por onde o adversário pode passar.'],
+['Pick-off','Punir um adversário isolado antes de uma luta maior.'],
+['Tempo','Vantagem de tempo para agir primeiro no mapa.'],
+['Trade','Trocar um recurso por outro, por exemplo uma estrutura por um objetivo distante.'],
+['Snowball','Ampliar uma vantagem inicial até ela se tornar difícil de conter.'],
+['Macro','Decisões amplas de mapa, objetivos, rotações e recursos.'],
+['Micro','Execução mecânica do personagem: habilidades, posicionamento e combos.'],
+['Power spike','Momento em que um nível, habilidade ou item aumenta bastante o potencial do herói.'],
+['Reset','Retornar à base para recuperar recursos e reorganizar a próxima jogada.'],
+['Vision','Informação sobre áreas e movimentos adversários.']
+];
+function renderGlossary(){let q=($('glossSearch')?.value||'').toLowerCase();$('glossList').innerHTML=glossary.filter(x=>x.join(' ').toLowerCase().includes(q)).map(x=>`<div class="item"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')||'<p class="muted">Nenhum termo encontrado.</p>'}
+const questions=[
+{q:'Sua equipe quer disputar um objetivo, mas as ondas das rotas próximas estão avançadas contra vocês. Qual é uma boa preparação?',a:['Ignorar as waves e começar imediatamente','Organizar as waves e avaliar posição, visão e números antes de iniciar','Separar todos os jogadores'],c:1,e:'Ondas organizadas dão prioridade e reduzem o custo de abandonar as rotas.'},
+{q:'Você está em desvantagem e o adversário agrupou para pressionar uma área. O que deve avaliar?',a:['Forçar uma luta em inferioridade','Procurar uma troca segura no lado oposto e defender o que for possível','Avançar sozinho sem visão'],c:1,e:'Quando contestar é ruim, uma troca do outro lado pode reduzir a perda.'},
+{q:'O mid empurrou a onda e pretende rotacionar. O que deve fazer?',a:['Sair sem avisar','Escolher uma rotação com propósito e comunicar a ausência','Ficar parado na selva inimiga'],c:1,e:'A rotação precisa de objetivo e comunicação para gerar vantagem.'},
+{q:'Qual é uma boa pergunta antes de iniciar uma luta?',a:['Temos números, posição e recursos para lutar?','Quem consegue correr mais?','Podemos ignorar o minimapa?'],c:0,e:'Números, posição, habilidades e informação ajudam a avaliar o risco.'}
+];let qi=0,score=0,answered=false;
+function drawQuiz(){let q=questions[qi];$('quizBox').innerHTML=`<span class="pill">QUESTÃO ${qi+1} DE ${questions.length}</span><h3>${q.q}</h3>${q.a.map((a,i)=>`<label class="checkline"><input type="radio" name="answer" value="${i}"><span>${a}</span></label>`).join('')}<div id="feedback" class="muted"></div><button class="btn primary" onclick="answerQuiz()">Responder</button>`}
+function answerQuiz(){if(answered)return;let sel=document.querySelector('input[name=answer]:checked');if(!sel){$('feedback').textContent='Escolha uma resposta.';return}let q=questions[qi],ok=+sel.value===q.c;if(ok)score++;answered=true;$('feedback').innerHTML=(ok?'✔ Correto. ':'✦ Revise: ')+q.e;let b=$('quizBox').querySelector('button');b.textContent=qi===questions.length-1?'Ver resultado':'Próxima';b.onclick=nextQuiz}
+function nextQuiz(){if(!answered)return;if(qi<questions.length-1){qi++;answered=false;drawQuiz()}else{$('quizBox').innerHTML=`<h3>Treino concluído</h3><p>Você acertou ${score} de ${questions.length} questões.</p><button class="btn primary" onclick="restartQuiz()">Refazer treino</button>`;lastQuiz=score+'/'+questions.length;write('hok_quiz',lastQuiz);updateStats()}}
+function restartQuiz(){qi=0;score=0;answered=false;drawQuiz()}
+function saveNote(){let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body){alert('Preencha o título e a anotação.');return}let id=$('editId').value;if(id){notes=notes.map(n=>n.id===id?{...n,title,body,cat:$('noteCategory').value,updated:new Date().toISOString()}:n)}else notes.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,body,cat:$('noteCategory').value,date:new Date().toISOString()});write('hok_notes',notes);resetNote();renderNotes();updateStats()}
+function resetNote(){$('editId').value='';$('noteTitle').value='';$('noteBody').value='';$('noteCategory').value='Geral';$('noteFormTitle').textContent='Nova anotação'}
+function renderNotes(){let q=($('noteSearch')?.value||'').toLowerCase();let list=notes.filter(n=>(n.title+n.body+n.cat).toLowerCase().includes(q));$('notes').innerHTML=list.map(n=>`<div class="item"><span class="pill">${esc(n.cat)}</span><h4>${esc(n.title)}</h4><p>${esc(n.body).replace(/\n/g,'<br>')}</p><small class="muted">${new Date(n.updated||n.date).toLocaleString('pt-BR')}</small><div class="actions"><button class="btn small" onclick="editNote('${n.id}')">Editar</button><button class="btn small danger" onclick="deleteNote('${n.id}')">Excluir</button></div></div>`).join('')||'<div class="empty">Ainda não há anotações.</div>'}
+function editNote(id){let n=notes.find(x=>x.id===id);if(!n)return;$('editId').value=id;$('noteTitle').value=n.title;$('noteBody').value=n.body;$('noteCategory').value=n.cat;$('noteFormTitle').textContent='Editar anotação';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteNote(id){if(confirm('Excluir esta anotação?')){notes=notes.filter(n=>n.id!==id);write('hok_notes',notes);renderNotes();updateStats()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function exportNotes(){download('hok-pro-br-anotacoes.json',JSON.stringify(notes,null,2),'application/json')}
+function exportText(){download('hok-pro-br-anotacoes.txt',notes.map(n=>`${n.title}\nCategoria: ${n.cat}\n${n.body}\n`).join('\n----------------\n\n'),'text/plain')}
+function importNotes(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;notes=[...data.filter(x=>x.title&&x.body),...notes];write('hok_notes',notes);renderNotes();updateStats();alert('Anotações importadas.')}catch{alert('Arquivo JSON inválido.')}};r.readAsText(f)}
+function saveBuild(){let h=$('buildHero').value.trim();if(!h){alert('Informe o herói.');return}let body=`Objetivo: ${$('buildGoal').value}\nItens:\n${$('buildItems').value}\nObservações:\n${$('buildNotes').value}`;notes.unshift({id:String(Date.now()),title:'Build — '+h,body,cat:'Build',date:new Date().toISOString()});write('hok_notes',notes);$('buildSaved').innerHTML='<p class="gold">Build salva no seu diário.</p>';updateStats()}
+let recorder=null,chunks=[];
+async function toggleRecord(){let btn=$('recordBtn');if(recorder&&recorder.state==='recording'){recorder.stop();btn.textContent='● Iniciar gravação';return}try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});recorder=new MediaRecorder(stream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{let blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'}),url=URL.createObjectURL(blob);$('audioPlayback').src=url;$('audioPlayback').classList.remove('hidden');$('audioDownload').href=url;$('audioDownload').classList.remove('hidden');$('recordStatus').textContent='Gravação pronta para ouvir ou baixar.';stream.getTracks().forEach(t=>t.stop())};recorder.start();btn.textContent='■ Parar gravação';$('recordStatus').textContent='Gravando…'}catch(e){$('recordStatus').textContent='Não foi possível acessar o microfone. Verifique a permissão e o suporte do navegador.'}}
+function updateStats(){let pct=Math.round(done.length/courses.length*100);$('doneCount').textContent=done.length;$('noteCount').textContent=notes.length;$('quizBest').textContent=lastQuiz||'—';$('homeProgress').style.width=pct+'%';$('progressLabel').textContent=pct+'% do conteúdo-base concluído'}
+renderLessons();renderGlossary();renderHeroes();drawQuiz();renderNotes();updateStats();
+</script>
+</body></html>
